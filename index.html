@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ambakola Rush</title>
+<meta name="description" content="Ambakola Rush: drive a tuk-tuk through a real map of Colombo. Pick up fares, dodge the traffic and outrun the police. Ten levels, free to play, no ads, plays offline.">
+<meta property="og:title" content="Ambakola Rush">
+<meta property="og:description" content="Tuk-tuk hires in the big city. Pick up fares, dodge the traffic and outrun the police.">
+<meta property="og:image" content="https://imoshdewa.github.io/ambakola-rush-game/img/feature_1024x500.png">
+<meta name="theme-color" content="#2a1f4d">
+<link rel="icon" href="img/icon_512.png">
+<style>
+  @font-face { font-family: "Nunito"; font-weight: 600; src: url("fonts/Nunito-SemiBold.ttf") format("truetype"); font-display: swap; }
+  @font-face { font-family: "Nunito"; font-weight: 900; src: url("fonts/Nunito-Black.ttf") format("truetype"); font-display: swap; }
+  :root {
+    --ink: #241a42;
+    --mango: #ffc233;
+    --coral: #ff5a6e;
+    --teal: #19c3b0;
+    --grape: #7b5cff;
+    --leaf: #25a850;
+    --cream: #fff4d8;
+    --dusk-top: #2a1f4d;
+    --dusk-mid: #7a4a78;
+    --dusk-low: #f08a5d;
+    --night: #150f2e;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Nunito", "Segoe UI", system-ui, sans-serif;
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--cream);
+    font-size: 18px;
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+
+  /* ---------- the chunky button ---------- */
+  .btn {
+    display: inline-flex; align-items: center; gap: .6rem;
+    padding: .85rem 1.6rem;
+    font: 900 1.25rem "Nunito", sans-serif;
+    color: #fff;
+    background: var(--leaf);
+    border: 5px solid var(--ink);
+    border-radius: 999px;
+    box-shadow: 0 7px 0 var(--ink);
+    text-decoration: none;
+    transition: transform .1s, box-shadow .1s;
+  }
+  .btn:hover { transform: translateY(2px); box-shadow: 0 5px 0 var(--ink); }
+  .btn:active { transform: translateY(6px); box-shadow: 0 1px 0 var(--ink); }
+  .btn svg { width: 26px; height: 26px; flex: none; }
+  .btn.soon { background: var(--mango); color: var(--ink); cursor: default; }
+  .btn.soon:hover { transform: none; box-shadow: 0 7px 0 var(--ink); }
+
+  /* ---------- hero: Colombo at dusk ---------- */
+  .hero {
+    position: relative;
+    background: linear-gradient(var(--dusk-top), var(--dusk-mid) 58%, var(--dusk-low));
+    padding: 3.5rem 0 0;
+    overflow: hidden;
+    color: #fff;
+  }
+  .hero::before {   /* the painted skyline, palms and road */
+    content: ""; position: absolute; inset: 0;
+    background: url("img/hero_bg.jpg") center bottom / cover no-repeat;
+    opacity: .92;
+  }
+  .hero::after {    /* darken the top so the title reads */
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 60%;
+    background: linear-gradient(rgba(21, 15, 46, .65), transparent);
+  }
+  .hero-text { position: relative; text-align: center; z-index: 2; }
+  .logo {
+    margin: 0;
+    font-size: clamp(3rem, 11vw, 6.8rem);
+    font-weight: 900;
+    line-height: 1;
+    color: var(--mango);
+    -webkit-text-stroke: 10px var(--night);
+    paint-order: stroke fill;
+    letter-spacing: .02em;
+    filter: drop-shadow(0 8px 0 var(--night));
+  }
+  .logo span { display: block; color: var(--coral); }
+  .tagline {
+    margin: 1.4rem auto 1.6rem;
+    font-size: clamp(1.2rem, 3.4vw, 1.7rem);
+    font-weight: 900;
+    max-width: 28ch;
+    text-shadow: 0 3px 0 rgba(21, 15, 46, .6);
+  }
+  .note { margin: .9rem 0 0; font-size: 1rem; font-weight: 900; text-shadow: 0 2px 0 rgba(21, 15, 46, .6); }
+
+  .scene { position: relative; height: 430px; margin-top: .5rem; }
+  .tuk {
+    position: absolute; left: 50%; bottom: -14px; width: min(560px, 90vw);
+    transform: translateX(-50%);
+    animation: bounce .45s ease-in-out infinite alternate;
+    z-index: 2;
+  }
+  @keyframes bounce { from { margin-bottom: 0; } to { margin-bottom: 6px; } }
+
+  /* ---------- sections ---------- */
+  section { padding: 4.5rem 0; }
+  h2 {
+    margin: 0 0 .6rem;
+    font-size: clamp(2rem, 5.5vw, 3rem);
+    font-weight: 900;
+    line-height: 1.1;
+    text-align: center;
+  }
+  .lead { text-align: center; max-width: 38ch; margin: 0 auto 2.8rem; font-size: 1.2rem; }
+
+  .features { background: var(--cream); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.4rem; }
+  .card {
+    border: 5px solid var(--ink);
+    border-radius: 28px;
+    padding: 1.5rem 1.3rem 1.4rem;
+    box-shadow: 0 8px 0 var(--ink);
+    color: var(--ink);
+  }
+  .card:nth-child(4n+1) { background: var(--mango); transform: rotate(-1.5deg); }
+  .card:nth-child(4n+2) { background: var(--teal); transform: rotate(1deg); }
+  .card:nth-child(4n+3) { background: var(--coral); transform: rotate(-.8deg); }
+  .card:nth-child(4n+4) { background: var(--grape); color: #fff; transform: rotate(1.4deg); }
+  .card .emoji {
+    display: grid; place-items: center;
+    width: 74px; height: 74px; margin-bottom: .8rem;
+    font-size: 2.5rem; line-height: 1;
+    background: #fff; border: 5px solid var(--ink); border-radius: 50%;
+  }
+  .card h3 { margin: 0 0 .35rem; font-size: 1.5rem; font-weight: 900; }
+  .card p { margin: 0; font-weight: 600; }
+
+  .shots { background: linear-gradient(#f08a5d, #c8547a); color: #fff; }
+  .shots h2, .shots .lead { color: #fff; text-shadow: 0 3px 0 rgba(36, 26, 66, .35); }
+  .strip {
+    display: grid; grid-auto-flow: column; grid-auto-columns: min(80%, 560px);
+    gap: 1.2rem; overflow-x: auto; scroll-snap-type: x mandatory;
+    padding: .5rem 16px 1.6rem;
+  }
+  .strip figure { margin: 0; scroll-snap-align: center; }
+  .strip img {
+    width: 100%;
+    border: 6px solid var(--ink); border-radius: 22px;
+    box-shadow: 0 9px 0 var(--ink);
+    background: #fff;
+  }
+  .strip figcaption { margin-top: .9rem; text-align: center; font-weight: 900; text-shadow: 0 2px 0 rgba(36, 26, 66, .4); }
+
+  .levels {
+    position: relative; overflow: hidden;
+    background: linear-gradient(var(--night), #2b2260 70%, #46397f);
+    color: #fff;
+  }
+  .levels h2 { color: #fff; }
+  .levels h2 em { font-style: normal; color: var(--mango); }
+  .levels .lead { color: #e3e0ff; }
+  .levels-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.6rem; align-items: center; }
+  .levels-grid img { border: 6px solid #fff; border-radius: 22px; box-shadow: 0 9px 0 #0b0820; }
+  .levels ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .8rem; font-size: 1.15rem; font-weight: 600; }
+  .levels li { display: flex; gap: .7rem; align-items: flex-start; }
+  .levels li b { font-size: 1.5rem; line-height: 1.2; }
+
+  .small { background: #fff; }
+  .badges { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+  .badge {
+    display: flex; gap: .9rem; align-items: center;
+    padding: 1rem 1.2rem;
+    background: var(--cream);
+    border: 4px solid var(--ink); border-radius: 20px;
+    font-weight: 900;
+  }
+  .badge i {
+    flex: none; display: grid; place-items: center;
+    width: 48px; height: 48px; border-radius: 50%;
+    font-style: normal; font-size: 1.5rem;
+    background: var(--teal); border: 4px solid var(--ink);
+  }
+  .badge:nth-child(2) i { background: var(--mango); }
+  .badge:nth-child(3) i { background: var(--coral); }
+  .badge:nth-child(4) i { background: var(--grape); }
+
+  .cta { background: var(--mango); text-align: center; }
+  .cta img { width: 120px; margin: 0 auto 1rem; border: 5px solid var(--ink); border-radius: 28px; box-shadow: 0 7px 0 var(--ink); }
+
+  footer { background: var(--ink); color: #e9e4ff; text-align: center; padding: 2rem 16px 2.4rem; font-size: 1rem; }
+  footer nav { display: flex; gap: 1.4rem; justify-content: center; flex-wrap: wrap; margin-bottom: .7rem; font-weight: 900; }
+  footer a { color: var(--mango); }
+
+  @media (max-width: 600px) {
+    .hero { padding-top: 3rem; }
+    .scene { height: 300px; }
+    .tuk { bottom: -8px; }
+    section { padding: 3.5rem 0; }
+    .card { transform: none !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tuk { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-text">
+    <h1 class="logo">Ambakola <span>Rush</span></h1>
+    <p class="tagline">Tuk-tuk hires in the big city.<br>Pick them up. Drop them off. Don't get caught!</p>
+    <span class="btn soon">Coming soon to Google Play</span>
+    <p class="note">Free to play &middot; No ads &middot; Plays offline &middot; For ages 13+</p>
+  </div>
+  <div class="scene" aria-hidden="true">
+    <img class="tuk" src="img/tuk.png" alt="">
+  </div>
+</header>
+
+<section class="features">
+  <div class="wrap">
+    <h2>Your tuk-tuk. Your hustle.</h2>
+    <p class="lead">Drive a tuk-tuk around a real map of Colombo's Pettah and Fort, find people waiting for a ride and get them there.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="emoji" aria-hidden="true">🙋</div>
+        <h3>Pick up fares</h3>
+        <p>Spot the glowing waiting passengers, check where they want to go and take them there before they run out of patience.</p>
+      </div>
+      <div class="card">
+        <div class="emoji" aria-hidden="true">🗺️</div>
+        <h3>A real city</h3>
+        <p>Streets, junctions and shops follow a real map of Colombo. Open the big map and pick any road you like.</p>
+      </div>
+      <div class="card">
+        <div class="emoji" aria-hidden="true">🚔</div>
+        <h3>Outrun the police</h3>
+        <p>Break the rules and the heat rises. Officers walk the roads and police jeeps come looking for you.</p>
+      </div>
+      <div class="card">
+        <div class="emoji" aria-hidden="true">⛽</div>
+        <h3>Watch your wallet</h3>
+        <p>Petrol costs money every second and fines hurt. Earn your target to move up a level.</p>
+      </div>
+      <div class="card">
+        <div class="emoji" aria-hidden="true">🌀</div>
+        <h3>Drift and stunt</h3>
+        <p>Slide round corners, squeeze past buses and string together near misses for bonuses.</p>
+      </div>
+      <div class="card">
+        <div class="emoji" aria-hidden="true">😈</div>
+        <h3>Earn your title</h3>
+        <p>Drive nicely and you're a Good Driver. Drive like a maniac and you might become a Devil in Disguise.</p>
+      </div>
+</div>
+  </div>
+</section>
+
+<section class="shots">
+  <div class="wrap">
+    <h2>See the city</h2>
+    <p class="lead">Busy shopfronts with their own name boards, buses, palms and waiting passengers.</p>
+  </div>
+  <div class="strip">
+    <figure><img src="img/hud.jpg" alt="Driving the tuk-tuk past a bus, with the money counter, level, map and touch controls on screen" loading="lazy"><figcaption>Find a hire and get going</figcaption></figure>
+    <figure><img src="img/hire.jpg" alt="A passenger waving from the pavement under a bright marker, outside shops with name boards" loading="lazy"><figcaption>Spot a passenger</figcaption></figure>
+    <figure><img src="img/street.jpg" alt="A wide Colombo street with shops, palm trees and a bus beside the tuk-tuk" loading="lazy"><figcaption>Busy streets</figcaption></figure>
+    <figure><img src="img/police.jpg" alt="A police jeep with flashing lights on a street of shops" loading="lazy"><figcaption>The police are watching</figcaption></figure>
+    <figure><img src="img/map.jpg" alt="The big map with the suggested route in blue, waiting hires in amber and officers as navy dots" loading="lazy"><figcaption>Plan your route</figcaption></figure>
+    <figure><img src="img/garden.jpg" alt="A walled garden with trees, flower beds and railings beside the road" loading="lazy"><figcaption>Little gardens and parks</figcaption></figure>
+  </div>
+</section>
+
+<section class="levels" id="levels">
+  <div class="wrap">
+    <h2>Ten levels. <em>Every one harder.</em></h2>
+    <p class="lead">Earn your target and the city pushes back.</p>
+    <div class="levels-grid">
+      <img src="img/police.jpg" alt="A police jeep with a bull bar and flashing lights" loading="lazy">
+      <ul>
+        <li><b>🚗</b> Busier roads and faster traffic with every level.</li>
+        <li><b>👮</b> More officers, who spot you from further away.</li>
+        <li><b>🚓</b> Police jeeps that arrive sooner, drive faster and chase for longer.</li>
+        <li><b>💸</b> Pricier petrol and bigger fines.</li>
+        <li><b>🏆</b> Reach level 10 and see what kind of driver you really are.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="small">
+  <div class="wrap">
+    <h2>The small print</h2>
+    <p class="lead">Simple and private. The game stays on your phone.</p>
+    <div class="badges">
+      <div class="badge"><i aria-hidden="true">🚫</i>No ads</div>
+      <div class="badge"><i aria-hidden="true">🔒</i>No data collected, no accounts</div>
+      <div class="badge"><i aria-hidden="true">📴</i>Plays offline</div>
+      <div class="badge"><i aria-hidden="true">🧑</i>Made for ages 13+</div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <img src="img/icon_512.png" alt="Ambakola Rush app icon">
+    <h2>Ready to roll?</h2>
+    <p class="lead">Ambakola Rush is coming to Google Play. Check back soon.</p>
+    <span class="btn soon">Coming soon to Google Play</span>
+  </div>
+</section>
+
+<footer>
+  <nav>
+    <a href="https://imoshdewa.github.io/ambakola-rush-privacy/">Privacy policy</a>
+    <a href="https://imoshdewa.github.io/ambakola-rush-privacy/terms.html">Terms of service</a>
+    <a href="mailto:info@jackoftrade.net">Contact</a>
+  </nav>
+  <div>&copy; 2026 Ambakola Rush &middot; Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL)</div>
+</footer>
+
+</body>
+</html>
