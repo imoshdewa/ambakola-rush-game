@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ambakola Rush</title>
-<meta name="description" content="Ambakola Rush: drive a tuk-tuk through a real map of Colombo. Pick up fares, outrun the police, build your tuk and race it. Free to play with optional in-app purchases, no ads, plays offline.">
+<meta name="description" content="Ambakola Rush: drive a tuk-tuk through a real map of Colombo. Pick up hires through sun, rain and storms, outrun the police, build your tuk and race it. Free to play with optional in-app purchases, no ads, plays offline.">
 <meta property="og:title" content="Ambakola Rush">
-<meta property="og:description" content="Tuk-tuk hires in the big city. Pick up fares, outrun the police, build your tuk and race it.">
+<meta property="og:description" content="Tuk-tuk hires in the big city. Drive through sun, rain and storms, outrun the police, build your tuk and race it.">
 <meta property="og:image" content="https://imoshdewa.github.io/ambakola-rush-game/img/feature_1024x500.png">
 <meta name="theme-color" content="#171b27">
 <link rel="icon" href="img/icon_512.png">
@@ -65,7 +65,7 @@
   }
 
   /* ---------- hero: the game's main menu ---------- */
-  .hero { position: relative; overflow: hidden; min-height: min(720px, 88vh); display: flex; align-items: center; background: #6c686f url("img/hero-street.jpg") 72% 55% / cover no-repeat; }
+  .hero { position: relative; overflow: hidden; min-height: min(720px, 88vh); display: flex; align-items: center; background: #3a3c48 url("img/hero-storm.jpg") 72% 55% / cover no-repeat; }
   .hero-text { position: relative; z-index: 1; width: 100%; padding: 3rem 0 3.4rem max(24px, calc((100vw - 1140px) / 2 + 20px)); }
   .hero-text > * { max-width: 460px; }
   .hero::before {   /* the menu's dark panel with its slanted mango edge */
@@ -80,6 +80,9 @@
 
   /* ---------- sections ---------- */
   section { padding: 5rem 0; }
+  .film { background: var(--panel); }
+  .film video { display: block; width: 100%; height: auto; max-width: 1000px; aspect-ratio: 16 / 9; margin: 2.2rem auto 0; border-radius: 18px; border: 4px solid var(--button); background: var(--ink); }
+  .film video:focus-visible { outline: 3px solid var(--mango); outline-offset: 4px; }
   .shot { border-radius: 18px; border: 4px solid var(--button); background: var(--panel); }
   .play { display: grid; grid-template-columns: 1.35fr 1fr; gap: 2.6rem; align-items: center; margin-top: 3.6rem; }
   .play:nth-of-type(even) { grid-template-columns: 1fr 1.35fr; }
@@ -159,13 +162,23 @@
 </header>
 
 <main>
+<section class="film" id="video">
+  <div class="wrap">
+    <h2 class="speed">Watch it in action</h2>
+    <video controls playsinline preload="none" width="1280" height="720" poster="img/video-poster.jpg" aria-label="Ambakola Rush promo video, 40 seconds, with captions in the picture">
+      <source src="video/ambakola-rush-promo_720p.mp4" type="video/mp4">
+      <a href="video/ambakola-rush-promo_720p.mp4">Download the video</a>
+    </video>
+  </div>
+</section>
+
 <section>
   <div class="wrap">
     <h2 class="speed">Your tuk-tuk. Your hustle.</h2>
     <p class="lead">Work the streets of a city built on a real map of Colombo's Pettah and Fort. Spend what you earn on a better tuk, then go racing in it.</p>
 
     <div class="play">
-      <img class="shot pic" src="img/shot-hire.jpg" width="1280" height="576" alt="A passenger waiting on the pavement under a bright marker while a red tuk-tuk pulls up beside colourful shops">
+      <img class="shot pic" src="img/shot-hire.jpg" width="1280" height="720" alt="A passenger with a backpack waving from the pavement under a bright marker as a red tuk-tuk drives up">
       <div>
         <h3>Pick up hires</h3>
         <p>Spot people waving from the pavement and get them there before they lose patience. A quick, smooth ride pays more.</p>
@@ -173,20 +186,29 @@
     </div>
 
     <div class="play">
-      <img class="shot pic" src="img/shot-race.jpg" width="1280" height="576" loading="lazy" alt="Five tuk-tuks turning a corner in a street race, with turn signs, a map and a nitro button on screen">
+      <img class="shot pic" src="img/shot-storm.jpg" width="1280" height="720" loading="lazy" alt="A green and white electric tuk-tuk driving through a thunderstorm as lightning strikes, with the fare marked Storm +100%">
       <div>
-        <h3>Race other tuks</h3>
-        <p>Take on four rivals round closed circuits, or find your own way between markers in street races through open traffic. Tune your speed, acceleration, handling and nitro to win.</p>
-        <ul class="facts"><li>3 circuits</li><li>2 street races</li><li>3 classes</li></ul>
+        <h3>Drive day, night and storm</h3>
+        <p>The sun sets, the street lights come on and rush hour fills the roads. Rain makes braking harder but pays more. Unlock thunderstorms to earn double fares while they last.</p>
+        <ul class="facts"><li>Day and night</li><li>Rain and storms</li><li>Rush hour fares</li></ul>
       </div>
     </div>
 
     <div class="play">
-      <img class="shot pic" src="img/shot-garage.jpg" width="1280" height="576" loading="lazy" alt="The garage, showing a maroon and gold tuk-tuk on a turntable with paint colours to choose from">
+      <img class="shot pic" src="img/shot-race.jpg" width="1280" height="720" loading="lazy" alt="Five tuk-tuks racing through the city in a thunderstorm, with a map, markers and a nitro button on screen">
+      <div>
+        <h3>Race other tuks</h3>
+        <p>Take on four rivals round closed circuits, or find your own way between markers in street races through open traffic, even in a storm. Tune your speed, acceleration, handling and nitro to win.</p>
+        <ul class="facts"><li>3 circuits</li><li>3 street races</li><li>3 classes</li></ul>
+      </div>
+    </div>
+
+    <div class="play">
+      <img class="shot pic" src="img/shot-garage.jpg" width="1280" height="720" loading="lazy" alt="The garage, showing a tuk-tuk in maroon, gold, green and saffron with special paints to choose from">
       <div>
         <h3>Build your tuk</h3>
-        <p>Swap the trusty Classic for a Metro or an Aero, go electric to save on petrol, then add paint, chrome and a new horn.</p>
-        <ul class="facts"><li>6 tuks</li><li>15 paints</li><li>Petrol or electric</li></ul>
+        <p>Swap the trusty Classic for a Metro or an Aero, go electric to save on petrol, and earn more from every hire. Then add paint, chrome and a new horn.</p>
+        <ul class="facts"><li>6 tuks</li><li>16 paints</li><li>Petrol or electric</li></ul>
       </div>
     </div>
   </div>
@@ -197,8 +219,8 @@
     <h2 class="speed">Every shift is different</h2>
     <div class="more-grid">
       <div><h3>Outrun the police</h3><p>Break the rules and the heat rises. Officers walk the roads and jeeps come looking for you.</p></div>
-      <div><h3>Watch your wallet</h3><p>Petrol costs money every second and fines hurt. Earn your target to move up a level.</p></div>
-      <div><h3>Drift and dodge</h3><p>Slide round corners, squeeze past buses and string near misses together for bonuses.</p></div>
+      <div><h3>Watch your wallet</h3><p>Petrol costs money every second, crashes damage your tuk and fines hurt. Earn your target to move up a level.</p></div>
+      <div><h3>Dodge and weave</h3><p>Squeeze past buses, pop a wheelie and string near misses together for bonuses.</p></div>
       <div><h3>Earn your title</h3><p>Drive nicely and you're a Good Driver. Drive like a maniac and you're a Devil in Disguise.</p></div>
     </div>
   </div>
@@ -209,12 +231,9 @@
     <h2 class="speed">See the city</h2>
   </div>
   <div class="strip" tabindex="0" role="region" aria-label="Pictures from the game">
-    <figure><img class="shot" src="img/shot-drive.jpg" width="1280" height="576" alt="Driving a tuk-tuk through traffic, with the money counter, map and touch controls on screen" loading="lazy"><figcaption>Drop them at the green marker</figcaption></figure>
-    <figure><img class="shot" src="img/shot-gate.jpg" width="1280" height="576" alt="A street race with rivals ahead and a green marker showing the next turn" loading="lazy"><figcaption>Follow the signs in a street race</figcaption></figure>
-    <figure><img class="shot" src="img/shot-ev.jpg" width="1280" height="576" alt="A white and green electric tuk-tuk in the garage" loading="lazy"><figcaption>Go electric</figcaption></figure>
-    <figure><img class="shot" src="img/shot-tune.jpg" width="1280" height="576" alt="The race screen, with tracks, classes and upgrades to choose" loading="lazy"><figcaption>Choose a race and tune your tuk</figcaption></figure>
-    <figure><img class="shot" src="img/shot-map.jpg" width="1280" height="576" alt="The big map of the city with the suggested route in blue" loading="lazy"><figcaption>Plan your route</figcaption></figure>
-    <figure><img class="shot" src="img/shot-sari.jpg" width="1280" height="576" alt="A passenger in a pink sari waiting beside a row of shops" loading="lazy"><figcaption>Find your next hire</figcaption></figure>
+    <figure><img class="shot" src="img/shot-drive.jpg" width="1280" height="720" alt="Driving a red tuk-tuk behind a bus past book shops and boutiques, with the money counter, map and touch controls on screen" loading="lazy"><figcaption>Drive a city full of shops</figcaption></figure>
+    <figure><img class="shot" src="img/shot-night.jpg" width="1280" height="720" alt="An electric tuk-tuk on a city street at night, with lit shop windows and street lights" loading="lazy"><figcaption>Work the night shift</figcaption></figure>
+    <figure><img class="shot" src="img/shot-circuit.jpg" width="1280" height="720" alt="A green tuk-tuk leading a red one round a race circuit as the crowd waves flags" loading="lazy"><figcaption>Win in front of a crowd</figcaption></figure>
   </div>
 </section>
 
@@ -223,7 +242,7 @@
     <h2 class="speed">Ten levels, each one harder</h2>
     <p class="lead">Earn your target and the city pushes back.</p>
     <div class="levels-grid">
-      <img class="shot" src="img/shot-chase.jpg" width="1280" height="576" alt="A red tuk-tuk crossing a junction with police jeeps close behind" loading="lazy">
+      <img class="shot" src="img/shot-chase.jpg" width="1280" height="720" alt="A red tuk-tuk crossing a junction with two police jeeps close behind" loading="lazy">
       <ul>
         <li>Busier roads and faster traffic with every level.</li>
         <li>More officers, who spot you from further away.</li>
