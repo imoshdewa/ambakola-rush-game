@@ -64,6 +64,11 @@
     box-shadow: 0 6px 0 var(--mango-edge);
   }
 
+  .btns { display: flex; flex-wrap: wrap; gap: 1.1rem 1.5rem; padding-left: .5rem; }
+  .btn.quiet { color: #fff; }
+  .btn.quiet::before { background: var(--button); box-shadow: 0 6px 0 rgba(0, 0, 0, .35); }
+  a.btn:hover::before { filter: brightness(1.08); }
+
   /* ---------- hero: the game's main menu ---------- */
   .hero { position: relative; overflow: hidden; min-height: min(720px, 88vh); display: flex; align-items: center; background: #3a3c48 url("img/hero-storm.jpg") 72% 55% / cover no-repeat; }
   .hero-text { position: relative; z-index: 1; width: 100%; padding: 3rem 0 3.4rem max(24px, calc((100vw - 1140px) / 2 + 20px)); }
@@ -156,7 +161,11 @@
   <div class="hero-text">
     <h1><img class="logo" src="img/logo.svg" width="1130" height="472" alt="Ambakola Rush"></h1>
     <p class="tagline">Tuk-tuk hires in the big city. Pick them up, drop them off, don't get caught.</p>
-    <span class="btn">Coming soon to Google Play</span>
+    <div class="btns">
+      <a class="btn" href="https://imoshdewa.itch.io/ambakola-rush">Play the free demo</a>
+      <span class="btn quiet">Coming soon to Google Play</span>
+    </div>
+    <p class="note">The demo runs in your browser, on a computer with a keyboard.</p>
     <p class="note">Free to play, with optional in-app purchases.<br>No ads. For ages 13+.</p>
   </div>
 </header>
@@ -271,9 +280,9 @@
     <img src="img/icon_512.png" width="512" height="512" alt="Ambakola Rush app icon">
     <div>
       <h2>Ready to roll?</h2>
-      <p class="lead">Ambakola Rush is on its way to Google Play.</p>
+      <p class="lead">Ambakola Rush is on its way to Google Play. Until then, try the free demo in your computer's browser.</p>
     </div>
-    <span class="btn">Coming soon to Google Play</span>
+    <a class="btn" href="https://imoshdewa.itch.io/ambakola-rush">Play the free demo</a>
   </div>
 </section>
 </main>
